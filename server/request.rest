@@ -1,0 +1,65 @@
+POST http://localhost:5000/register
+Content-Type: application/json
+
+{
+    "username": "era",
+    "password": "12345",
+    "confirmPassword": "12345",
+    "role": "therapist"
+}
+
+###
+POST http://localhost:5000/login
+Content-Type: application/json
+
+{
+    "usernameReq": "ayu",
+    "passwordReq": "12345"
+}
+
+###
+
+POST http://localhost:5000/customer
+Content-Type: application/json
+
+{
+    "address": "DAMAC HILLS",
+    "typeOfResidence": "apartment",
+    "residenceNumber": "20",
+    "mobileNumber": ""
+}
+
+###
+
+GET http://localhost:5000/customer
+
+###
+
+POST http://localhost:5000/treatment
+Content-Type: application/json
+
+{
+    "name": "Deep Tissue",
+    "duration": 60,
+    "price": 350.00,
+    "totalTherapist": 2
+}
+
+###
+
+GET http://localhost:5000/treatment
+
+###
+
+POST http://localhost:5000/order
+Content-Type: application/json
+
+{
+    "treatmentId": 13,
+    "therapistIds": [1, 6],
+    "customerId": 1,
+    "driverId": 1,
+    "dateToBook": "2026-11-27",
+    "startTime": "10:00:00",
+    "isTherapistRequested": false
+}
