@@ -14,6 +14,7 @@
     "@coreui/icons-react": "^2.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.21.1",
+    "dirham": "^1.5.3",
     "jwt-decode": "^4.0.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

@@ -31,7 +31,7 @@ export const getTreatments = async(req, res) => {
             raw: true
         })
 
-        res.status(200).json({data: TreatmentList})
+        res.status(200).json({data: [...TreatmentList]})
     } catch (error) {
         console.log(error);
         res.status(500).json({msg: 'Internal Server Error!'});

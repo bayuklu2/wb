@@ -50,7 +50,7 @@ export const MainLayout = () => {
     return (
       <>
         <Navbar />
-        <main>
+        <main style={{paddingTop: "75px"}}>
           <Outlet />
         </main>
       </>

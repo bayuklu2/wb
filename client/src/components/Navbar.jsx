@@ -47,7 +47,9 @@ export const Navbar = () => {
       backgroundColor: "#fff",
       display: "flex",
       alignItems: "center",
-      boxShadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px"
+      boxShadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
+      position: "fixed",
+      zIndex: "99999",
     },
     logoContainer: {
       width: "20%",
