@@ -89,7 +89,7 @@ export const Navbar = () => {
     },
     logoutButton: {
       padding: "6px 7px",
-      backgroundColor: "red",
+      backgroundColor: "salmon",
       borderRadius: "5px",
       color: "#fff",
       fontWeight: "500",
@@ -122,7 +122,7 @@ export const Navbar = () => {
                   ...navbarStyles.menuList,
                   backgroundColor:
                     `/${val.toLowerCase()}` == location.pathname
-                      ? "darkorange"
+                      ? "black"
                       : "transparent",
                   borderColor: 
                     `/${val.toLowerCase()}` == location.pathname

@@ -17,7 +17,7 @@ export const Card = ({props}) => {
         <div style={{
             width: "100%",
             height: "30%",
-            backgroundColor: "darkorange",
+            backgroundColor: "black",
             borderTopRightRadius: "10px",
             borderTopLeftRadius: "10px",
             display: "flex",

@@ -10,7 +10,7 @@ export const Book = () => {
         display: "flex",
         width: "100%",
         height: "85vh",
-        backgroundColor: "salmon",
+        // backgroundColor: "salmon",
       }}
     >
       
