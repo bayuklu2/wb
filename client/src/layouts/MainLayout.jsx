@@ -1,12 +1,13 @@
-import { Outlet, useNavigate } from 'react-router-dom'
+//INI HALAMAN LAYOUT KHUSUS ADMIN
+import { Outlet, useNavigate} from 'react-router-dom'
 import { Navbar } from '../components/Navbar'
 import axios from 'axios'
 import { jwtDecode } from 'jwt-decode'
 import { useEffect, useState } from 'react'
 
 export const MainLayout = () => {
-  const navigate = useNavigate()
   const [isAuthChecking, setIsAuthChecking] = useState(true)
+  const navigate = useNavigate()
 
   const refreshToken = async () => {
     try {
@@ -18,9 +19,13 @@ export const MainLayout = () => {
       )
 
       const decoded = jwtDecode(response.data.accessToken)
-
-      console.log(decoded)
-
+      // console.log(decoded);
+      if(decoded.userRole != "admin" && decoded.userRole == "therapist") {
+        console.log("Alihkan ke halaman therapist");
+      }else if(decoded.userRole != "admin" && decoded.userRole == "driver") {
+        console.log("Alihkan ke halaman driver");
+      }
+      
     } catch (error) {
       console.error(error.response)
 

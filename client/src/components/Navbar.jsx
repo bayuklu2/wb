@@ -1,6 +1,9 @@
 import React from 'react'
 import {CIcon} from '@coreui/icons-react'
 import * as icon from '@coreui/icons'
+import { useNavigate } from 'react-router-dom'
+import { replace } from 'react-router-dom'
+import axios from 'axios'
 
 export const Navbar = () => {
   // return (
@@ -22,6 +25,20 @@ export const Navbar = () => {
   //     </div>
   //   </nav>
   // )
+
+  const navigate = useNavigate()
+  
+  const doLogout = async() => {
+    try {
+      const response = await axios.post(`${import.meta.env.VITE_BASEURL}/logout`)
+
+      if(response.status == 200) {
+        navigate("/login", {replace: true})
+      }
+    } catch (error) {
+      console.error(error.response)
+    }
+  }
 
   const navbarStyles = {
     navbarContainer: {
@@ -106,7 +123,7 @@ export const Navbar = () => {
         className='logoutContainer'
         style={navbarStyles.logoContainer}
       >
-        <button style={navbarStyles.logoutButton}>
+        <button onClick={doLogout} style={navbarStyles.logoutButton}>
           <CIcon icon={icon.cilDoor} style={{width: "20px"}}/>
         </button>
       </div>
