@@ -1,5 +1,7 @@
 import React from 'react'
 import {DirhamSymbol} from "dirham/react"
+import CIcon from '@coreui/icons-react'
+import * as icon from "@coreui/icons"
 
 export const Card = ({props}) => {
     // props: 
@@ -13,6 +15,7 @@ export const Card = ({props}) => {
         boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px",
         borderRadius: "10px",
         flexDirection: "column",
+        position: "relative"
     }}>
         <div style={{
             width: "100%",
@@ -38,7 +41,7 @@ export const Card = ({props}) => {
                         width: "50%",
                         height: "100%",
                         display: "flex",
-                        // backgroundColor: "red"
+                        // backgroundColor: "red",
                         justifyContent: "flex-start",
                         paddingLeft: "12px"
                     }}>
@@ -62,6 +65,44 @@ export const Card = ({props}) => {
                 </div>
             ))
         }
+        <button 
+            className='myEditButtonCard'
+            style={{
+                width: "30px",
+                height: "30px",
+                backgroundColor: "darkorange",
+                position: "absolute",
+                right: "50px",
+                bottom: "10px",
+                borderRadius: "100%",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px"
+            }
+            
+        }>
+            <CIcon style={{width: "15px", color: "#fff"}} icon={icon.cilPenAlt}/>
+        </button>
+        <button 
+            className='myTrashButtonCard'
+            style={{
+                width: "30px",
+                height: "30px",
+                backgroundColor: "red",
+                position: "absolute",
+                right: "10px",
+                bottom: "10px",
+                borderRadius: "100%",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                boxShadow: "rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px"
+            }
+            
+        }>
+            <CIcon style={{width: "15px", color: "#fff"}} icon={icon.cilTrash}/>
+        </button>
     </div>
   )
 }

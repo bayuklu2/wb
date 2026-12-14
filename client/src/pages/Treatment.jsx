@@ -37,6 +37,10 @@ export const Treatment = () => {
                   return `Single ${value.name} (${value.duration}Min)`
                 case 2:
                   return `Couple ${value.name} (${value.duration}Min)`
+                case 3: 
+                  return `Triple ${value.name} (${value.duration})`
+                case 4:
+                  return `Quadruple ${value.name} (${value.duration})`
                 default:
                   return value.name
               }
