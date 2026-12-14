@@ -111,6 +111,7 @@ export const Navbar = () => {
             "Treatment",
             "Therapist",
             "Driver",
+            "Group",
           ).map((val, index) => {
             return (
               <li

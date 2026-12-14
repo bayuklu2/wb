@@ -10,6 +10,7 @@ import { Book } from './pages/Book'
 import { Treatment } from './pages/Treatment'
 import { Therapist } from './pages/Therapist'
 import { Driver } from './pages/Driver'
+import { Group } from './pages/Group'
 
 function App() {
   return(
@@ -27,6 +28,7 @@ function App() {
             <Route path='/treatment' element={<Treatment/>}/>
             <Route path='/therapist' element={<Therapist/>}/>
             <Route path='/driver' element={<Driver/>}/>
+            <Route path='/group' element={<Group/>}/>
           </Route>
         </Routes>
       </Router>

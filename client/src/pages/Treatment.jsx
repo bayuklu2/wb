@@ -21,10 +21,9 @@ export const Treatment = () => {
     <div style={{
       width: "100%",
       display: "flex",
-      padding: "25px",
       justifyContent: 'center',
       gap: "25px",
-      flexWrap: "wrap"
+      flexWrap: "wrap",
     }}>
       {
         treatments.map((value) => (
