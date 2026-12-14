@@ -49,9 +49,14 @@ export const Treatment = () => {
               },
               {
                 id: 2,
+                field: "Therapist",
+                fieldValue: `${value.totalTherapist} person`
+              },
+              {
+                id: 3,
                 field: "Price",
                 fieldValue: `${value.price}`
-              }
+              },
             ]
           }}/>
         ))

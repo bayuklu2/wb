@@ -1,9 +1,9 @@
-import React from 'react'
-import {CIcon} from '@coreui/icons-react'
-import * as icon from '@coreui/icons'
-import { useNavigate } from 'react-router-dom'
-import { replace } from 'react-router-dom'
-import axios from 'axios'
+import React from "react";
+import { CIcon } from "@coreui/icons-react";
+import * as icon from "@coreui/icons";
+import { useNavigate, useLocation } from "react-router-dom";
+import { replace } from "react-router-dom";
+import axios from "axios";
 
 export const Navbar = () => {
   // return (
@@ -26,19 +26,22 @@ export const Navbar = () => {
   //   </nav>
   // )
 
-  const navigate = useNavigate()
-  
-  const doLogout = async() => {
-    try {
-      const response = await axios.post(`${import.meta.env.VITE_BASEURL}/logout`)
+  const navigate = useNavigate();
+  const location = useLocation();
 
-      if(response.status == 200) {
-        navigate("/login", {replace: true})
+  const doLogout = async () => {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_BASEURL}/logout`,
+      );
+
+      if (response.status == 200) {
+        navigate("/login", { replace: true });
       }
     } catch (error) {
-      console.error(error.response)
+      console.error(error.response);
     }
-  }
+  };
 
   const navbarStyles = {
     navbarContainer: {
@@ -56,21 +59,21 @@ export const Navbar = () => {
       height: "75px",
       display: "flex",
       justifyContent: "center",
-      alignItems: "center"    
+      alignItems: "center",
     },
     listContainer: {
       width: "75%",
       height: "75px",
       display: "flex",
       alignItems: "center",
-      justifyContent: "center"
+      justifyContent: "center",
     },
     logoutContainer: {
       width: "5%",
       height: "75px",
       display: "flex",
       justifyContent: "center",
-      alignItems: "center"
+      alignItems: "center",
     },
     list: {
       display: "flex",
@@ -82,54 +85,70 @@ export const Navbar = () => {
       cursor: "pointer",
       border: "2px solid black",
       padding: "5px 20px",
+      borderRadius: "5px"
     },
     logoutButton: {
-      padding: "5px 10px",
+      padding: "6px 7px",
       backgroundColor: "red",
       borderRadius: "5px",
       color: "#fff",
-      fontWeight: "500"
-    }
-  }
+      fontWeight: "500",
+      display: "flex",
+      gap: "5px",
+    },
+  };
 
   return (
-    <div 
-      className='navbarContainer'
-      style={navbarStyles.navbarContainer}
-      >
-      <div
-        className='logoContainer'
-        style={navbarStyles.logoContainer}
-      >
+    <div className="navbarContainer" style={navbarStyles.navbarContainer}>
+      <div className="logoContainer" style={navbarStyles.logoContainer}>
         {/* <img src="" alt="Logo" /> */}
       </div>
-      <div
-        className='listContainer'
-        style={navbarStyles.listContainer}
-      >
+      <div className="listContainer" style={navbarStyles.listContainer}>
         <ul style={navbarStyles.list}>
-          {
-            new Array(
-              "Book", 
-              "Customer", 
-              "Therapist",
-              "Treatment",
-              "Driver"
-            ).map((val, index) => {
-              return <li onClick={() => {navigate(`/${val.toLowerCase()}`, {replace: true});
-              }} key={index} style={navbarStyles.menuList}>{val}'s</li>
-            })
-          }
+          {new Array(
+            "Book",
+            "Customer",
+            "Treatment",
+            "Therapist",
+            "Driver",
+          ).map((val, index) => {
+            return (
+              <li
+                onClick={() => {
+                  navigate(`/${val.toLowerCase()}`, { replace: true });
+                }}
+                key={index}
+                style={{
+                  ...navbarStyles.menuList,
+                  backgroundColor:
+                    `/${val.toLowerCase()}` == location.pathname
+                      ? "darkorange"
+                      : "transparent",
+                  borderColor: 
+                    `/${val.toLowerCase()}` == location.pathname
+                      ? "transparent"
+                      : "black",
+                  color: 
+                    `/${val.toLowerCase()}` == location.pathname
+                      ? "#fff"
+                      : "black",
+                }}
+              >
+                {val}'s
+              </li>
+            );
+          })}
         </ul>
       </div>
-      <div
-        className='logoutContainer'
-        style={navbarStyles.logoContainer}
-      >
+      <div className="logoutContainer" style={navbarStyles.logoContainer}>
         <button onClick={doLogout} style={navbarStyles.logoutButton}>
-          <CIcon icon={icon.cilDoor} style={{width: "20px"}}/>
+          <CIcon
+            icon={icon.cilExitToApp}
+            style={{ width: "30px", height: "25px" }}
+          />
+          LOG-OUT
         </button>
       </div>
     </div>
-  )
-}
+  );
+};

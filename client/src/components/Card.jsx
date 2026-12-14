@@ -40,7 +40,7 @@ export const Card = ({props}) => {
                         display: "flex",
                         // backgroundColor: "red"
                         justifyContent: "flex-start",
-                        paddingLeft: "15px"
+                        paddingLeft: "12px"
                     }}>
                         <h2>{info.field}:</h2>
                     </div>
@@ -50,7 +50,7 @@ export const Card = ({props}) => {
                         display: "flex",
                         // backgroundColor: "green"
                         justifyContent: "flex-end",
-                        paddingRight: "15px"
+                        paddingRight: "12px"
                     }}>
                         <h2>
                             {info.field === "Price" 
