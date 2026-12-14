@@ -108,13 +108,14 @@ export const Navbar = () => {
         <ul style={navbarStyles.list}>
           {
             new Array(
-              "Books", 
-              "Customers", 
-              "Therapists",
-              "Treatments",
-              "Drivers"
+              "Book", 
+              "Customer", 
+              "Therapist",
+              "Treatment",
+              "Driver"
             ).map((val, index) => {
-              return <li key={index} style={navbarStyles.menuList}>{val}</li>
+              return <li onClick={() => {navigate(`/${val.toLowerCase()}`, {replace: true});
+              }} key={index} style={navbarStyles.menuList}>{val}'s</li>
             })
           }
         </ul>

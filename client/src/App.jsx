@@ -8,6 +8,8 @@ import { MainLayout } from './layouts/MainLayout'
 import { Login } from './pages/Login'
 import { Book } from './pages/Book'
 import { Treatment } from './pages/Treatment'
+import { Therapist } from './pages/Therapist'
+import { Driver } from './pages/Driver'
 
 function App() {
   return(
@@ -23,6 +25,8 @@ function App() {
             <Route path='/customer' element={<Customer/>}/>
             <Route path='/book' element={<Book/>}/>
             <Route path='/treatment' element={<Treatment/>}/>
+            <Route path='/therapist' element={<Therapist/>}/>
+            <Route path='/driver' element={<Driver/>}/>
           </Route>
         </Routes>
       </Router>
